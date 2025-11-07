@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USDG Rewards Master - Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="start-screen">
+        <div class="start-screen-content">
+            <h1>USDG Rewards Master</h1>
+            <h2>Simulator Dashboard</h2>
+            <p class="start-description">
+                Explore how USDG rewards work across different models. 
+                Compare the Current (Minting) model with the Proposed (Distribution) model 
+                and see how attribution affects partner rewards.
+            </p>
+            <button class="start-btn" onclick="handleStartGame()">Start Simulation</button>
+        </div>
+    </div>
+
+    <div class="simulation-container" id="game-container" style="display: none;">
+        <header>
+            <h1>USDG Rewards Master - Simulator Dashboard</h1>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="label">Current Day:</span>
+                    <span id="header-day">1</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="column-controls">
+                
+                <section class="settings-panel">
+                    <h2>Simulation Settings</h2>
+                    <div class="control-group">
+                        <label>Active Rewards Model:</label>
+                        <div class="segmented-control" id="model-toggle">
+                            <button class="toggle-btn" id="toggle-current" onclick="handleToggleModel('CURRENT')">
+                                Current
+                            </button>
+                            <button class="toggle-btn active" id="toggle-proposed" onclick="handleToggleModel('PROPOSED')">
+                                Proposed
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="model-details-panel">
+                    <div id="model-details-content"></div>
+                </section>
+
+                <section class="scenario-controls">
+                    <h2>Scenario Controls</h2>
+                    <div class="control-group">
+                        <button class="sim-btn next-step" onclick="handleNextStep()">
+                            Next Scenario Step
+                        </button>
+                    </div>
+                    <div class="control-group">
+                        <button class="sim-btn advance-day" onclick="handleAdvanceDay()">
+                            Advance 1 Day
+                        </button>
+                    </div>
+                    <div class="control-group">
+                        <button class="sim-btn restart" onclick="handleRestart()">
+                            Restart Simulation
+                        </button>
+                    </div>
+                </section>
+
+                <section class="scenario-panel">
+                    <h2>Scenario Status</h2>
+                    <div class="scenario-step-display">
+                        <label>Next Step:</label>
+                        <p id="next-step-title">Start: Mint 100M to Partner A</p>
+                    </div>
+                    <div class="scenario-progress-bar">
+                        <div id="scenario-progress-fill"></div>
+                    </div>
+                </section>
+
+                <section class="activity-log-panel">
+                    <h2>Activity Log</h2>
+                    <div id="activity-log" class="log-content">
+                        </div>
+                </section>
+            </div>
+
+            <div class="column-network">
+                <h2>Network Status</h2>
+                
+                <div class="entity-card" id="card-PartnerA">
+                    <div class="entity-header">
+                        <h3>Partner A</h3>
+                        <div class="entity-task-warning" id="task-PartnerA" style="display: none;">
+                            ⚠️ Payout Due!
+                        </div>
+                    </div>
+                    <div class="entity-stats">
+                        <div class="stat-row">
+                            <span>On-Network:</span>
+                            <span id="PartnerA-onNetworkBalance">$0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Attributed Off-Net:</span>
+                            <span id="PartnerA-attributedOffNetwork">$0</span>
+                        </div>
+                        <div class="stat-row claimable">
+                            <span>Claimable Rewards:</span>
+                            <span id="PartnerA-claimableRewards">$0</span>
+                        </div>
+                        <div class="stat-row profit">
+                            <span>Claimed Profit:</span>
+                            <span id="PartnerA-claimedProfit">$0</span>
+                        </div>
+                    </div>
+                    <div class="entity-actions">
+                        <button class="action-btn claim" onclick="handleClaimRewards('PartnerA')">Claim Rewards</button>
+                        <button class="action-btn pay" onclick="handlePayUserCosts('PartnerA')">Pay Users</button>
+                    </div>
+                </div>
+
+                <div class="entity-card" id="card-PartnerB">
+                    <div class="entity-header">
+                        <h3>Partner B</h3>
+                        <div class="entity-task-warning" id="task-PartnerB" style="display: none;">
+                            ⚠️ Payout Due!
+                        </div>
+                    </div>
+                    <div class="entity-stats">
+                        <div class="stat-row">
+                            <span>On-Network:</span>
+                            <span id="PartnerB-onNetworkBalance">$0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Attributed Off-Net:</span>
+                            <span id="PartnerB-attributedOffNetwork">$0</span>
+                        </div>
+                        <div class="stat-row claimable">
+                            <span>Claimable Rewards:</span>
+                            <span id="PartnerB-claimableRewards">$0</span>
+                        </div>
+                        <div class="stat-row profit">
+                            <span>Claimed Profit:</span>
+                            <span id="PartnerB-claimedProfit">$0</span>
+                        </div>
+                    </div>
+                    <div class="entity-actions">
+                        <button class="action-btn claim" onclick="handleClaimRewards('PartnerB')">Claim Rewards</button>
+                        <button class="action-btn pay" onclick="handlePayUserCosts('PartnerB')">Pay Users</button>
+                    </div>
+                </div>
+
+                <div class="entity-card" id="card-PartnerC">
+                    <div class="entity-header">
+                        <h3>Partner C</h3>
+                        <div class="entity-task-warning" id="task-PartnerC" style="display: none;">
+                            ⚠️ Payout Due!
+                        </div>
+                    </div>
+                    <div class="entity-stats">
+                        <div class="stat-row">
+                            <span>On-Network:</span>
+                            <span id="PartnerC-onNetworkBalance">$0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Attributed Off-Net:</span>
+                            <span id="PartnerC-attributedOffNetwork">$0</span>
+                        </div>
+                        <div class="stat-row claimable">
+                            <span>Claimable Rewards:</span>
+                            <span id="PartnerC-claimableRewards">$0</span>
+                        </div>
+                        <div class="stat-row profit">
+                            <span>Claimed Profit:</span>
+                            <span id="PartnerC-claimedProfit">$0</span>
+                        </div>
+                    </div>
+                    <div class="entity-actions">
+                        <button class="action-btn claim" onclick="handleClaimRewards('PartnerC')">Claim Rewards</button>
+                        <button class="action-btn pay" onclick="handlePayUserCosts('PartnerC')">Pay Users</button>
+                    </div>
+                </div>
+
+                <div class="entity-card off-network">
+                    <div class="entity-header">
+                        <h3>Off-Network Zone</h3>
+                    </div>
+                    <div class="entity-stats">
+                        <div class="stat-row total">
+                            <span>Total Funds Held:</span>
+                            <span id="OffNetworkZone-totalBalance">$0</span>
+                        </div>
+                    </div>
+                    <div id="OffNetworkZone-ledger" class="ledger-details">
+                        <p>No funds Off-Network.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    
+    <script src="ui.js"></script>
+</body>
+</html>

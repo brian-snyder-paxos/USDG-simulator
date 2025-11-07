@@ -1,0 +1,555 @@
+/* --- GLOBAL RESET & FONT --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f4f7f6;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* --- START SCREEN --- */
+.start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.start-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.start-screen-content {
+    text-align: center;
+    color: white;
+    max-width: 600px;
+    padding: 40px;
+}
+
+.start-screen-content h1 {
+    font-size: 3.5em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.start-screen-content h2 {
+    font-size: 1.8em;
+    font-weight: 400;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.start-description {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0.95;
+}
+
+.start-btn {
+    padding: 18px 50px;
+    font-size: 1.3em;
+    font-weight: 600;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background: #f0f0f0;
+}
+
+.start-btn:active {
+    transform: translateY(0);
+}
+
+/* --- CONTAINER & HEADER --- */
+.simulation-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(90deg, #2d3748, #1a202c);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+.header-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat {
+    text-align: right;
+}
+
+.stat .label {
+    display: block;
+    font-size: 0.8em;
+    opacity: 0.8;
+    margin-bottom: 2px;
+}
+
+.stat span:last-child {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* --- MAIN LAYOUT --- */
+.main-content {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.column-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.column-network {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.column-network h2 {
+    font-size: 1.5em;
+    color: #1a202c;
+    margin-bottom: -5px;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+}
+
+section {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+section h2 {
+    font-size: 1.5em;
+    color: #1a202c;
+    margin-bottom: 20px;
+}
+
+/* --- CONTROL PANELS --- */
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4a5568;
+}
+
+/* --- NEW: Segmented Control --- */
+.segmented-control {
+    display: flex;
+    width: 100%;
+    border-radius: 8px;
+    background: #e2e8f0;
+    padding: 4px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+    color: #4a5568;
+}
+
+.toggle-btn.active {
+    background: #ffffff;
+    color: #2b6cb0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+/* --- END NEW --- */
+
+
+.sim-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sim-btn.next-step {
+    background: #4299e1; /* Blue */
+    color: white;
+}
+.sim-btn.next-step:hover {
+    background: #2b6cb0;
+}
+.sim-btn.next-step:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+}
+
+.sim-btn.advance-day {
+    background: #6b46c1; /* Purple */
+    color: white;
+}
+.sim-btn.advance-day:hover {
+    background: #553c9a;
+}
+
+.sim-btn.restart {
+    background: #e53e3e; /* Red */
+    color: white;
+}
+.sim-btn.restart:hover {
+    background: #c53030;
+}
+
+/* --- SCENARIO PANEL --- */
+.scenario-step-display {
+    padding: 15px;
+    background: #edf2f7;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.scenario-step-display label {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 0.9em;
+}
+
+.scenario-step-display p {
+    font-size: 1.1em;
+    color: #1a202c;
+    font-weight: 500;
+    margin-top: 5px;
+    min-height: 1.2em; /* Prevent layout shift */
+}
+
+.scenario-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#scenario-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #4299e1;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+/* --- ACTIVITY LOG --- */
+.log-content {
+    height: 400px;
+    overflow-y: auto;
+    background: #1a202c;
+    color: #e2e8f0;
+    font-family: 'Menlo', 'Monaco', monospace;
+    font-size: 0.85em;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.log-entry {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #2d3748;
+}
+.log-entry:last-child {
+    border-bottom: none;
+}
+.log-timestamp {
+    color: #90cdf4; /* Light Blue */
+    margin-right: 10px;
+}
+.log-type-system {
+    color: #f6ad55; /* Orange */
+    font-weight: bold;
+}
+.log-type-success {
+    color: #68d391; /* Green */
+}
+.log-type-error {
+    color: #f56565; /* Red */
+}
+.log-type-warning {
+    color: #faf089; /* Yellow */
+}
+.log-type-info {
+    color: #e2e8f0; /* Default */
+}
+
+/* --- ENTITY CARDS (Unchanged) --- */
+.entity-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s ease;
+}
+
+.entity-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    border-color: #cbd5e0;
+}
+
+.entity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.entity-header h3 {
+    font-size: 1.4em;
+    color: #2d3748;
+}
+
+.entity-task-warning {
+    background: #fefcbf; /* Light Yellow */
+    color: #d69e2e; /* Dark Yellow */
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    animation: pulse-warning 2s infinite;
+}
+
+@keyframes pulse-warning {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.entity-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1em;
+}
+
+.stat-row span:first-child {
+    color: #718096; /* Gray */
+}
+
+.stat-row span:last-child {
+    color: #1a202c;
+    font-weight: 600;
+}
+
+.stat-row.claimable span:first-child {
+    color: #2f855a; /* Green */
+}
+.stat-row.claimable span:last-child {
+    color: #38a169;
+    font-weight: 700;
+    animation: pulse-green 1.5s infinite;
+}
+
+@keyframes pulse-green {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.stat-row.profit span:first-child {
+    color: #6b46c1; /* Purple */
+}
+.stat-row.profit span:last-child {
+    color: #6b46c1;
+    font-weight: 700;
+}
+
+.entity-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.action-btn.claim {
+    background: #38a169;
+    color: white;
+}
+.action-btn.claim:hover:not(:disabled) {
+    background: #2f855a;
+}
+.action-btn.claim:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+}
+
+.action-btn.pay {
+    background: #e53e3e;
+    color: white;
+}
+.action-btn.pay:hover:not(:disabled) {
+    background: #c53030;
+}
+.action-btn.pay:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+}
+
+/* Off-Network Zone Card */
+.entity-card.off-network {
+    background: #edf2f7;
+    border-color: #e2e8f0;
+}
+.entity-card.off-network h3 {
+    color: #4a5568;
+}
+.stat-row.total span:first-child {
+    color: #4a5568;
+    font-size: 1.2em;
+}
+.stat-row.total span:last-child {
+    color: #1a202c;
+    font-size: 1.2em;
+}
+.ledger-details {
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #4a5568;
+    max-height: 150px;
+    overflow-y: auto;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+.ledger-item {
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+.ledger-item:last-child {
+    border-bottom: none;
+}
+
+/* --- Model Details Panel --- */
+.model-details-panel {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+#model-details-content {
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+/* --- Proposed Model Styling (Green) --- */
+#model-details-content.proposed {
+    background: #f0fdf4; /* Light Green */
+    border: 1px solid #bbf7d0; /* Green Border */
+}
+
+#model-details-content.proposed .model-details-title {
+    color: #2f855a; /* Dark Green */
+}
+
+/* --- Current Model Styling (Orange) --- */
+#model-details-content.current {
+    background: #fffaf0; /* Light Orange */
+    border: 1px solid #fbd38d; /* Orange Border */
+}
+
+#model-details-content.current .model-details-title {
+    color: #c05621; /* Dark Orange */
+}
+
+.model-details-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.model-details-list {
+    list-style-position: inside;
+    padding-left: 5px;
+}
+
+.model-details-list li {
+    font-size: 0.9em;
+    color: #2d3748;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.model-details-list li strong {
+    font-weight: 600;
+    color: #1a202c;
+}
